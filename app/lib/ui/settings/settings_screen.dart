@@ -65,6 +65,7 @@ import 'privacy_page.dart';
 import 'search/settings_search_page.dart';
 import 'settings_widgets.dart';
 import 'system_access_page.dart';
+import 'user_ca_page.dart';
 import 'voice_settings_page.dart';
 
 /// One hue per group on the hub: rows of a group share it.
@@ -296,6 +297,12 @@ class SettingsScreen extends ConsumerWidget {
               spot: SettingsIndex.entry(SettingsPageId.remote),
               value: ssh == 0 ? null : Text(l10n.hubValueHosts(ssh)),
               onTap: () => _push(context, const RemoteScreen()),
+            ),
+            SettingsTile(
+              icon: AppIcons.redacted,
+              tint: SettingsHues.hosts,
+              spot: SettingsIndex.entry(SettingsPageId.userCa),
+              onTap: () => _push(context, const UserCaPage()),
             ),
             SettingsTile(
               icon: AppIcons.configure,

@@ -19883,6 +19883,9 @@ class L10nZh extends L10n {
   String get searchKwRemote => '远程,SSH,电脑,服务器,DSH Remote,连接电脑';
 
   @override
+  String get searchKwUserCa => 'CA证书,证书,自签名,信任,网关,HTTPS,导入证书,私有CA';
+
+  @override
   String get searchKwPermission => '权限,别问我,确认,审批,自动允许,只读,完全权限,自动执行命令';
 
   @override
@@ -27395,6 +27398,81 @@ class L10nZh extends L10n {
 
   @override
   String get usageStatsAndroidFooter => '上报匿名功能统计（不含对话、文件和账号）。关闭后 Android 仅统计基础日活。';
+
+  @override
+  String get userCaTitle => 'CA 证书';
+
+  @override
+  String get userCaIntro => '导入自签名证书后，本机引擎会信任由它签发的 HTTPS 网关，例如你的模型 API 网关。只影响这台手机上的 DSH，不改系统信任库。';
+
+  @override
+  String get userCaImport => '导入证书';
+
+  @override
+  String get userCaEmpty => '还没有导入证书';
+
+  @override
+  String get userCaEmptyHint => '网关用的是自签名证书时，导入它的 .pem 或 .crt 文件。';
+
+  @override
+  String get userCaRestart => '重启引擎后生效；正在运行的引擎仍然用旧的信任库。';
+
+  @override
+  String userCaAdded(int count) {
+    return '已导入 $count 张证书';
+  }
+
+  @override
+  String get userCaDuplicate => '这张证书已经导入过了。';
+
+  @override
+  String get userCaNoCertificate => '这个文件里没有 X.509 证书。支持 PEM 格式（.pem / .crt / .cer），PKCS#12 暂不支持。';
+
+  @override
+  String userCaUnreadable(int count) {
+    return '有 $count 个文件读不出证书，已跳过。';
+  }
+
+  @override
+  String userCaValidUntil(String date) {
+    return '有效期至 $date';
+  }
+
+  @override
+  String userCaExpired(String date) {
+    return '已过期（$date）';
+  }
+
+  @override
+  String userCaNotYetValid(String date) {
+    return '尚未生效（$date）';
+  }
+
+  @override
+  String get userCaAuthority => 'CA 根证书';
+
+  @override
+  String get userCaLeaf => '服务器证书';
+
+  @override
+  String userCaNames(String names) {
+    return '签发给 $names';
+  }
+
+  @override
+  String get userCaRemove => '删除';
+
+  @override
+  String get userCaRemoveConfirmTitle => '删除这张证书？';
+
+  @override
+  String get userCaRemoveConfirmBody => '依赖它的网关会立刻连不上，直到重新导入。';
+
+  @override
+  String get userCaRemoveAll => '全部删除';
+
+  @override
+  String get userCaAndroidOnly => '这个功能只让 Android 的本机引擎信任证书；iOS 和鸿蒙请把证书装进系统信任库。';
 
   @override
   String viewArtifactSaved(String value) {

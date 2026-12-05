@@ -41,6 +41,7 @@ import '../linux_environment_page.dart';
 import '../reply_prefs_page.dart';
 import '../settings_screen.dart';
 import '../system_access_page.dart';
+import '../user_ca_page.dart';
 import '../../companion/companion_voice_page.dart';
 import '../voice_settings_page.dart';
 import 'spot_anchor.dart';
@@ -85,6 +86,7 @@ Widget settingsPage(SettingsPageId id, {String? sessionId}) => switch (id) {
   SettingsPageId.allFeatures => const AllFeaturesPage(),
   SettingsPageId.account => const AccountPage(),
   SettingsPageId.remote => const RemoteScreen(),
+  SettingsPageId.userCa => const UserCaPage(),
   SettingsPageId.permission => PermissionPage(sessionId: sessionId),
   SettingsPageId.agentPresets => const AgentPresetsPage(),
   SettingsPageId.personalization => const PersonalizationPage(),

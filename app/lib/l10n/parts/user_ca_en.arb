@@ -1,0 +1,65 @@
+{
+  "userCaTitle": "CA certificates",
+  "userCaIntro": "Anything signed by an imported certificate becomes trusted by the engine on this phone — for example your own model API gateway. Only DSH is affected; the system trust store is untouched.",
+  "userCaImport": "Import a certificate",
+  "userCaEmpty": "No certificates imported yet",
+  "userCaEmptyHint": "If your gateway uses a self-signed certificate, import its .pem or .crt file.",
+  "userCaRestart": "Takes effect when the engine restarts; a running engine keeps its old trust store.",
+  "userCaAdded": "Imported {count} certificate(s)",
+  "@userCaAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "userCaDuplicate": "That certificate is already imported.",
+  "userCaNoCertificate": "This file holds no X.509 certificate. PEM (.pem / .crt / .cer) works; PKCS#12 does not.",
+  "userCaUnreadable": "{count} file(s) had no readable certificate and were skipped.",
+  "@userCaUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "userCaValidUntil": "Valid until {date}",
+  "@userCaValidUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "userCaExpired": "Expired ({date})",
+  "@userCaExpired": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "userCaNotYetValid": "Not valid yet ({date})",
+  "@userCaNotYetValid": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "userCaAuthority": "CA root",
+  "userCaLeaf": "Server certificate",
+  "userCaNames": "Issued for {names}",
+  "@userCaNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "userCaRemove": "Delete",
+  "userCaRemoveConfirmTitle": "Delete this certificate?",
+  "userCaRemoveConfirmBody": "Gateways that rely on it stop connecting until it is imported again.",
+  "userCaRemoveAll": "Delete all",
+  "userCaAndroidOnly": "This only makes the local engine on Android trust the certificate; on iOS and HarmonyOS, install it in the system trust store."
+}

@@ -36528,6 +36528,12 @@ abstract class L10n {
   /// **'远程,SSH,电脑,服务器,DSH Remote,连接电脑'**
   String get searchKwRemote;
 
+  /// No description provided for @searchKwUserCa.
+  ///
+  /// In zh, this message translates to:
+  /// **'CA证书,证书,自签名,信任,网关,HTTPS,导入证书,私有CA'**
+  String get searchKwUserCa;
+
   /// No description provided for @searchKwPermission.
   ///
   /// In zh, this message translates to:
@@ -50267,6 +50273,132 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'上报匿名功能统计（不含对话、文件和账号）。关闭后 Android 仅统计基础日活。'**
   String get usageStatsAndroidFooter;
+
+  /// No description provided for @userCaTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'CA 证书'**
+  String get userCaTitle;
+
+  /// No description provided for @userCaIntro.
+  ///
+  /// In zh, this message translates to:
+  /// **'导入自签名证书后，本机引擎会信任由它签发的 HTTPS 网关，例如你的模型 API 网关。只影响这台手机上的 DSH，不改系统信任库。'**
+  String get userCaIntro;
+
+  /// No description provided for @userCaImport.
+  ///
+  /// In zh, this message translates to:
+  /// **'导入证书'**
+  String get userCaImport;
+
+  /// No description provided for @userCaEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有导入证书'**
+  String get userCaEmpty;
+
+  /// No description provided for @userCaEmptyHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'网关用的是自签名证书时，导入它的 .pem 或 .crt 文件。'**
+  String get userCaEmptyHint;
+
+  /// No description provided for @userCaRestart.
+  ///
+  /// In zh, this message translates to:
+  /// **'重启引擎后生效；正在运行的引擎仍然用旧的信任库。'**
+  String get userCaRestart;
+
+  /// No description provided for @userCaAdded.
+  ///
+  /// In zh, this message translates to:
+  /// **'已导入 {count} 张证书'**
+  String userCaAdded(int count);
+
+  /// No description provided for @userCaDuplicate.
+  ///
+  /// In zh, this message translates to:
+  /// **'这张证书已经导入过了。'**
+  String get userCaDuplicate;
+
+  /// No description provided for @userCaNoCertificate.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个文件里没有 X.509 证书。支持 PEM 格式（.pem / .crt / .cer），PKCS#12 暂不支持。'**
+  String get userCaNoCertificate;
+
+  /// No description provided for @userCaUnreadable.
+  ///
+  /// In zh, this message translates to:
+  /// **'有 {count} 个文件读不出证书，已跳过。'**
+  String userCaUnreadable(int count);
+
+  /// No description provided for @userCaValidUntil.
+  ///
+  /// In zh, this message translates to:
+  /// **'有效期至 {date}'**
+  String userCaValidUntil(String date);
+
+  /// No description provided for @userCaExpired.
+  ///
+  /// In zh, this message translates to:
+  /// **'已过期（{date}）'**
+  String userCaExpired(String date);
+
+  /// No description provided for @userCaNotYetValid.
+  ///
+  /// In zh, this message translates to:
+  /// **'尚未生效（{date}）'**
+  String userCaNotYetValid(String date);
+
+  /// No description provided for @userCaAuthority.
+  ///
+  /// In zh, this message translates to:
+  /// **'CA 根证书'**
+  String get userCaAuthority;
+
+  /// No description provided for @userCaLeaf.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器证书'**
+  String get userCaLeaf;
+
+  /// No description provided for @userCaNames.
+  ///
+  /// In zh, this message translates to:
+  /// **'签发给 {names}'**
+  String userCaNames(String names);
+
+  /// No description provided for @userCaRemove.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除'**
+  String get userCaRemove;
+
+  /// No description provided for @userCaRemoveConfirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除这张证书？'**
+  String get userCaRemoveConfirmTitle;
+
+  /// No description provided for @userCaRemoveConfirmBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'依赖它的网关会立刻连不上，直到重新导入。'**
+  String get userCaRemoveConfirmBody;
+
+  /// No description provided for @userCaRemoveAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部删除'**
+  String get userCaRemoveAll;
+
+  /// No description provided for @userCaAndroidOnly.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个功能只让 Android 的本机引擎信任证书；iOS 和鸿蒙请把证书装进系统信任库。'**
+  String get userCaAndroidOnly;
 
   /// No description provided for @viewArtifactSaved.
   ///

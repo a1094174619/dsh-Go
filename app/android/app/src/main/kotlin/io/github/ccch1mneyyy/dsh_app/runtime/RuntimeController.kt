@@ -613,6 +613,8 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                     log("[dsh-app] subscription sign-in overlay not written; ChatGPT / Claude sign-in is unavailable", "system")
                 }
                 val speechOverlay = !safe && SpeechGuest.writeFiles(installer.rootfs)
+                // Private CA: certificates the person imported become one bundle the engine trusts.
+                val userCa = UserCaGuest.writeBundle(app, installer.rootfs)
                 if (!safe && !speechOverlay) {
                     log("[dsh-app] voice input overlay not written; the voice model keeps DSH's defaults", "system")
                 }
@@ -622,6 +624,10 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                 env.putAll(pendingEnv)
                 workspaceRecovery.applyEnvironment(env)
                 PerformancePolicy.applyEngineEnvironment(app, env, manifest.launchArgv, manifest.launchEnv)
+                if (userCa != null) {
+                    env[UserCaGuest.ENV] = userCa
+                    log("[dsh-app] private CA trusted by the engine: $UserCaGuest.BUNDLE", "system")
+                }
                 if (safe) {
                     SafeMode.prepare(installer.rootfs, briefing())
                     env.putAll(SafeMode.GUEST_ENV)

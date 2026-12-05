@@ -1,0 +1,65 @@
+{
+  "userCaTitle": "CA 证书",
+  "userCaIntro": "导入自签名证书后，本机引擎会信任由它签发的 HTTPS 网关，例如你的模型 API 网关。只影响这台手机上的 DSH，不改系统信任库。",
+  "userCaImport": "导入证书",
+  "userCaEmpty": "还没有导入证书",
+  "userCaEmptyHint": "网关用的是自签名证书时，导入它的 .pem 或 .crt 文件。",
+  "userCaRestart": "重启引擎后生效；正在运行的引擎仍然用旧的信任库。",
+  "userCaAdded": "已导入 {count} 张证书",
+  "@userCaAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "userCaDuplicate": "这张证书已经导入过了。",
+  "userCaNoCertificate": "这个文件里没有 X.509 证书。支持 PEM 格式（.pem / .crt / .cer），PKCS#12 暂不支持。",
+  "userCaUnreadable": "有 {count} 个文件读不出证书，已跳过。",
+  "@userCaUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "userCaValidUntil": "有效期至 {date}",
+  "@userCaValidUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "userCaExpired": "已过期（{date}）",
+  "@userCaExpired": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "userCaNotYetValid": "尚未生效（{date}）",
+  "@userCaNotYetValid": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "userCaAuthority": "CA 根证书",
+  "userCaLeaf": "服务器证书",
+  "userCaNames": "签发给 {names}",
+  "@userCaNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "userCaRemove": "删除",
+  "userCaRemoveConfirmTitle": "删除这张证书？",
+  "userCaRemoveConfirmBody": "依赖它的网关会立刻连不上，直到重新导入。",
+  "userCaRemoveAll": "全部删除",
+  "userCaAndroidOnly": "这个功能只让 Android 的本机引擎信任证书；iOS 和鸿蒙请把证书装进系统信任库。"
+}

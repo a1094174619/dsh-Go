@@ -92,6 +92,7 @@ enum SettingsPageId {
   sharedLinks,
   engine,
   remote,
+  userCa,
   engineParams,
   subagent,
   agentLoop,
@@ -615,6 +616,14 @@ final _pages = <SettingsPageMeta>[
     keywords: (l) => l.searchKwRemote,
     freq: Freq.medium,
     links: const ['remote'],
+  ),
+  SettingsPageMeta(
+    SettingsPageId.userCa,
+    title: (l) => l.userCaTitle,
+    group: _hosts,
+    keywords: (l) => l.searchKwUserCa,
+    links: const ['user-ca', 'ca'],
+    androidOnly: true,
   ),
   SettingsPageMeta(
     SettingsPageId.engineParams,

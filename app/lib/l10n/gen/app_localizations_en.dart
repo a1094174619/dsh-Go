@@ -20920,6 +20920,9 @@ class L10nEn extends L10n {
   String get searchKwRemote => 'remote,ssh,computer,server,DSH Remote,connect';
 
   @override
+  String get searchKwUserCa => 'CA certificate,certificate,self-signed,trust,gateway,https,import,private CA';
+
+  @override
   String get searchKwPermission => 'permissions,approval,don\'t ask,read only,full access,auto-run commands';
 
   @override
@@ -28827,6 +28830,84 @@ class L10nEn extends L10n {
   @override
   String get usageStatsAndroidFooter =>
       'Sends anonymous feature stats (no chats, files, or accounts). When off, Android collects daily active counts only.';
+
+  @override
+  String get userCaTitle => 'CA certificates';
+
+  @override
+  String get userCaIntro =>
+      'Anything signed by an imported certificate becomes trusted by the engine on this phone — for example your own model API gateway. Only DSH is affected; the system trust store is untouched.';
+
+  @override
+  String get userCaImport => 'Import a certificate';
+
+  @override
+  String get userCaEmpty => 'No certificates imported yet';
+
+  @override
+  String get userCaEmptyHint => 'If your gateway uses a self-signed certificate, import its .pem or .crt file.';
+
+  @override
+  String get userCaRestart => 'Takes effect when the engine restarts; a running engine keeps its old trust store.';
+
+  @override
+  String userCaAdded(int count) {
+    return 'Imported $count certificate(s)';
+  }
+
+  @override
+  String get userCaDuplicate => 'That certificate is already imported.';
+
+  @override
+  String get userCaNoCertificate =>
+      'This file holds no X.509 certificate. PEM (.pem / .crt / .cer) works; PKCS#12 does not.';
+
+  @override
+  String userCaUnreadable(int count) {
+    return '$count file(s) had no readable certificate and were skipped.';
+  }
+
+  @override
+  String userCaValidUntil(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String userCaExpired(String date) {
+    return 'Expired ($date)';
+  }
+
+  @override
+  String userCaNotYetValid(String date) {
+    return 'Not valid yet ($date)';
+  }
+
+  @override
+  String get userCaAuthority => 'CA root';
+
+  @override
+  String get userCaLeaf => 'Server certificate';
+
+  @override
+  String userCaNames(String names) {
+    return 'Issued for $names';
+  }
+
+  @override
+  String get userCaRemove => 'Delete';
+
+  @override
+  String get userCaRemoveConfirmTitle => 'Delete this certificate?';
+
+  @override
+  String get userCaRemoveConfirmBody => 'Gateways that rely on it stop connecting until it is imported again.';
+
+  @override
+  String get userCaRemoveAll => 'Delete all';
+
+  @override
+  String get userCaAndroidOnly =>
+      'This only makes the local engine on Android trust the certificate; on iOS and HarmonyOS, install it in the system trust store.';
 
   @override
   String viewArtifactSaved(String value) {
