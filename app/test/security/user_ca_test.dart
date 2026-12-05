@@ -3,6 +3,7 @@
 
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:dsh_app/security/user_ca.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -31,6 +32,46 @@ WhBTuFFoLItb85mWxBRIudDug7Ve0f2Hbi0Ksqj0hZt0BbY0N4CJrSicI42WMb/f
 pq2ka33SoEPcscaEJENqMdsLKKxLvTNMM3Znmxvnlktf0507b83+9qkR4+WbayL2
 MjIYew2cpyyEkswaV5wJN97OR5/Fl2habdGw5w==
 -----END CERTIFICATE-----
+""";
+
+// A PKCS#7 SignedData holding both of the certificates above, as the Windows
+// export dialog writes a chain (.p7b, DER).
+const _pkcs7Chain = r"""
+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
 """;
 
 // A CA:TRUE root and a leaf it signed.
@@ -187,6 +228,37 @@ void main() {
     expect((await store.read()).certificates, hasLength(1));
     await store.clear();
     expect((await store.read()).isEmpty, isTrue);
+  });
+
+  test('reads a certificate exported as binary DER (a .crt from the Windows dialog)', () {
+    final der = base64.decode(
+      RegExp(r'-{5}BEGIN CERTIFICATE-{5}([\s\S]*?)-{5}END CERTIFICATE-{5}')
+          .firstMatch(_selfSignedLeaf)!
+          .group(1)!
+          .replaceAll(RegExp(r'\s'), ''),
+    );
+    expect(der[0], 0x30);
+    final certs = pemCertificates(der);
+    expect(certs, hasLength(1));
+    expect(
+      parsePemCertificate(certs.single, file: File('${dir.path}/gateway.crt'))!.commonName,
+      'SakuraFrp Automatic TLS sn.self',
+    );
+  });
+
+  test('reads every certificate of a PKCS#7 chain (.p7b)', () {
+    final certs = pemCertificates(base64.decode(_pkcs7Chain.replaceAll(RegExp(r'\s'), '')));
+    expect(certs, hasLength(2));
+    final info = [
+      for (final der in certs) parsePemCertificate(der, file: File('${dir.path}/chain.p7b')),
+    ];
+    expect(info.map((c) => c!.commonName), containsAll(['My Gateway Root CA', 'gateway.test']));
+  });
+
+  test('a DER file that is not a certificate yields nothing', () {
+    // A PKCS#7 SignedData without certificates, and a bare DER SEQUENCE.
+    expect(pemCertificates(Uint8List.fromList([0x30, 0x00])), isEmpty);
+    expect(pemCertificates(Uint8List.fromList([0x00, 0x01, 0x02])), isEmpty);
   });
 
   test('a file that no longer parses is reported, not trusted', () async {

@@ -202,21 +202,82 @@ class UserCaSnapshot {
 }
 
 /// Every certificate in [bytes], as DER. Empty for keys and CSRs.
+///
+/// PEM is tried first; a file exported as DER is read too, because that is what
+/// the Windows export dialog writes by default: a `.crt`/`.cer` holding one
+/// certificate, or a PKCS#7 `.p7b` holding the chain.
 List<Uint8List> pemCertificates(Uint8List bytes) {
   final text = _text(bytes);
-  if (text == null) return const [];
-  final out = <Uint8List>[];
-  for (final block in _pemBlocks(text)) {
-    if (!block.label.toUpperCase().contains('CERTIFICATE')) continue;
-    if (block.label.toUpperCase().contains('REQUEST')) continue;
-    try {
-      final der = base64.decode(block.body.replaceAll(RegExp(r'\s'), ''));
-      // A certificate is always a DER SEQUENCE; anything else is not one.
-      if (der.isEmpty || der[0] != 0x30) continue;
-      out.add(Uint8List.fromList(der));
-    } on FormatException {
-      continue;
+  if (text != null) {
+    final out = <Uint8List>[];
+    for (final block in _pemBlocks(text)) {
+      if (!block.label.toUpperCase().contains('CERTIFICATE')) continue;
+      if (block.label.toUpperCase().contains('REQUEST')) continue;
+      try {
+        final der = base64.decode(block.body.replaceAll(RegExp(r'\s'), ''));
+        // A certificate is always a DER SEQUENCE; anything else is not one.
+        if (der.isEmpty || der[0] != 0x30) continue;
+        out.add(Uint8List.fromList(der));
+      } on FormatException {
+        continue;
+      }
     }
+    if (out.isNotEmpty) return out;
+  }
+  return _derCertificates(bytes);
+}
+
+/// Certificates in a binary DER file: one certificate, or the certificates of a
+/// PKCS#7 SignedData (`.p7b`). Anything else yields nothing.
+List<Uint8List> _derCertificates(Uint8List bytes) {
+  if (bytes.isEmpty || bytes[0] != 0x30) return const [];
+  try {
+    final outer = _Tlv.read(_Reader(bytes, 0, bytes.length));
+    // A lone certificate is the whole file; trailing bytes mean it is not one.
+    if (outer.end == bytes.length && _isCertificate(bytes)) {
+      return [Uint8List.fromList(bytes)];
+    }
+  } on FormatException {
+    // Not a lone certificate; a PKCS#7 container starts the same way.
+  }
+  return _pkcs7Certificates(bytes);
+}
+
+/// [der] is one whole certificate: its SEQUENCE header starts at index 0.
+bool _isCertificate(Uint8List der) {
+  try {
+    _CertificateInfo.parse(der);
+    return true;
+  } on FormatException {
+    return false;
+  }
+}
+
+/// SignedData sits at ContentInfo → [0] EXPLICIT → SignedData → certificates
+/// [0], so the certificate set is found by descending instead of by a fixed
+/// path. Any SEQUENCE that parses as a certificate is taken, and no deeper.
+List<Uint8List> _pkcs7Certificates(Uint8List bytes) {
+  final out = <Uint8List>[];
+  void walk(int offset, int end, int depth) {
+    if (depth > 6) return;
+    final reader = _Reader(bytes, offset, end);
+    while (!reader.done) {
+      final itemStart = reader.offset;
+      final item = _Tlv.read(reader);
+      if (item.tag != 0x30 && item.tag != 0xA0) continue;
+      final view = Uint8List.sublistView(bytes, itemStart, item.end);
+      if (item.tag == 0x30 && _isCertificate(view)) {
+        out.add(view);
+        continue;
+      }
+      walk(item.start, item.end, depth + 1);
+    }
+  }
+
+  try {
+    walk(0, bytes.length, 0);
+  } on FormatException {
+    // A container that does not walk is simply not one.
   }
   return out;
 }
